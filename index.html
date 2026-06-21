@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="icon.png">
+<title>Scientia Via | Scripta</title>
+<meta name="description" content="Scripta — innovatives Online-Schreibprogramm für Autoren mit Projekt-Ordnern für Personen, Orte und mehr." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo-mark" width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+      <path d="M4 4h12l4 4v12H4z" stroke="url(#lg)" stroke-width="2" fill="none"/>
+      <path d="M8 12h8M8 16h8M8 8h5" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="brand-title">SCRIPTA · <a href="https://scientia-via.github.io/Home/">Scientia Via</a></div>
+      <div class="brand-sub">SCHREIBSTUDIO v1.0</div>
+    </div>
+  </div>
+  <nav class="topnav" id="topnav">
+    <a href="#" id="navNew">+ Neues Projekt</a>
+    <a href="#" id="navLoad">Laden</a>
+    <a href="#" id="navSave">Speichern</a>
+    <a href="#" id="navExport">Export</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+<div class="mobile-tabs">
+  <button data-mtab="left">Ordner</button>
+  <button data-mtab="center" class="active">Editor</button>
+  <button data-mtab="right">Notizen</button>
+</div>
+
+<div class="app-shell">
+  <!-- LEFT: Folders/Documents -->
+  <aside class="panel" id="leftPanel" data-mpane="left">
+    <div class="panel-head">
+      <h3>Projekt</h3>
+      <div style="display:flex;gap:4px">
+        <button class="icon-btn" id="addFolderBtn" title="Ordner erstellen">+📁</button>
+        <button class="icon-btn" id="addDocBtn" title="Dokument erstellen">+📄</button>
+      </div>
+    </div>
+    <div class="panel-body">
+      <input id="projName" placeholder="Projektname …" style="width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--text);padding:8px 10px;border-radius:8px;font-size:13px;font-family:inherit;margin-bottom:10px;outline:none" />
+      <ul class="tree" id="tree"></ul>
+    </div>
+  </aside>
+
+  <!-- CENTER: Editor -->
+  <section class="panel" id="centerPanel" data-mpane="center">
+    <div class="toolbar" id="toolbar">
+      <select id="blockType" title="Absatzformat">
+        <option value="P">Absatz</option>
+        <option value="H1">Überschrift 1</option>
+        <option value="H2">Überschrift 2</option>
+        <option value="H3">Überschrift 3</option>
+        <option value="BLOCKQUOTE">Zitat</option>
+        <option value="PRE">Code</option>
+      </select>
+      <select id="fontFamily" title="Schriftart">
+        <option value="Georgia, 'Times New Roman', serif">Georgia</option>
+        <option value="'Times New Roman', serif">Times</option>
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="'Helvetica Neue', sans-serif">Helvetica</option>
+        <option value="'Inter', sans-serif">Inter</option>
+        <option value="'Courier New', monospace">Courier</option>
+        <option value="'JetBrains Mono', monospace">JetBrains</option>
+      </select>
+      <select id="fontSize" title="Schriftgröße">
+        <option value="2">12</option><option value="3" selected>14</option>
+        <option value="4">16</option><option value="5">20</option>
+        <option value="6">26</option><option value="7">32</option>
+      </select>
+      <span class="sep"></span>
+      <button class="tb-btn" data-cmd="bold" title="Fett"><b>B</b></button>
+      <button class="tb-btn" data-cmd="italic" title="Kursiv"><i>I</i></button>
+      <button class="tb-btn" data-cmd="underline" title="Unterstrichen"><u>U</u></button>
+      <button class="tb-btn" data-cmd="strikeThrough" title="Durchgestrichen"><s>S</s></button>
+      <span class="sep"></span>
+      <input type="color" id="foreColor" title="Textfarbe" value="#1a1f3a" />
+      <input type="color" id="hiliteColor" title="Hintergrundfarbe" value="#fff59d" />
+      <span class="sep"></span>
+      <button class="tb-btn" data-cmd="justifyLeft" title="Links">⬅</button>
+      <button class="tb-btn" data-cmd="justifyCenter" title="Zentriert">↔</button>
+      <button class="tb-btn" data-cmd="justifyRight" title="Rechts">➡</button>
+      <button class="tb-btn" data-cmd="justifyFull" title="Blocksatz">≡</button>
+      <span class="sep"></span>
+      <button class="tb-btn" data-cmd="insertUnorderedList" title="Aufzählung">• ≡</button>
+      <button class="tb-btn" data-cmd="insertOrderedList" title="Nummerierung">1.</button>
+      <button class="tb-btn" data-cmd="outdent" title="Einzug verringern">⇤</button>
+      <button class="tb-btn" data-cmd="indent" title="Einzug erhöhen">⇥</button>
+      <span class="sep"></span>
+      <button class="tb-btn" id="insLink" title="Link einfügen">🔗</button>
+      <button class="tb-btn" id="insImg" title="Bild einfügen">🖼</button>
+      <button class="tb-btn" id="insHr" title="Trennlinie">―</button>
+      <button class="tb-btn" id="insTable" title="Tabelle">⊞</button>
+      <span class="sep"></span>
+      <button class="tb-btn" data-cmd="undo" title="Rückgängig">↶</button>
+      <button class="tb-btn" data-cmd="redo" title="Wiederholen">↷</button>
+      <span class="sep"></span>
+      <button class="tb-btn" id="printBtn" title="Drucken / PDF">🖨</button>
+      <button class="tb-btn" id="findBtn" title="Suchen (Strg+F)">🔍</button>
+    </div>
+
+    <div class="doc-title-row" id="docTitleRow" style="display:none">
+      <input id="docTitle" placeholder="Dokumenttitel …" />
+      <span class="doc-meta" id="docMeta">— Wörter · — Zeichen</span>
+    </div>
+
+    <div class="editor-scroll" id="editorScroll">
+      <div class="welcome" id="welcome">
+        <div class="welcome-inner">
+          <h2>Willkommen bei Scripta</h2>
+          <p>Dein professionelles Schreibstudio. Erstelle ein neues Dokument, lade ein <code>.scripta</code>-Projekt oder beginne sofort mit dem Schreiben.</p>
+          <div class="btns">
+            <button class="btn primary" id="welcomeNew">+ Neues Dokument</button>
+            <button class="btn" id="welcomeLoad">Projekt laden</button>
+          </div>
+        </div>
+      </div>
+      <div class="editor-page" id="editor" contenteditable="true" spellcheck="true" style="display:none"></div>
+    </div>
+
+    <div class="status-bar">
+      <span id="statusLeft">Bereit</span>
+      <span id="statusRight">Scripta · Made by Kevin Meyer · © 2026</span>
+    </div>
+  </section>
+
+  <!-- RIGHT: Reference info -->
+  <aside class="panel" id="rightPanel" data-mpane="right">
+    <div class="panel-head">
+      <h3>Referenzen</h3>
+      <button class="icon-btn" id="refreshRefs" title="Aktualisieren">↻</button>
+    </div>
+    <div class="panel-body">
+      <label class="pin-toggle">
+        <input type="checkbox" id="autoRefs" checked />
+        Auto-Referenzen aus Text
+      </label>
+      <div id="refsList"></div>
+    </div>
+  </aside>
+</div>
+
+<input type="file" id="fileInput" accept=".scripta,.json" style="display:none" />
+
+<!-- Modal -->
+<div class="modal-back" id="modalBack">
+  <div class="modal">
+    <h3 id="modalTitle">Eintrag</h3>
+    <div id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="btn" id="modalCancel">Abbrechen</button>
+      <button class="btn primary" id="modalOk">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
